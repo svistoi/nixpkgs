@@ -51,6 +51,8 @@ let
       kernelModuleAttribute,
       extraLongDescription ? "",
       extraPatches ? [ ],
+      repo ? "zfs",
+      owner ? "openzfs",
       rev ? "zfs-${version}",
       kernelMinSupportedMajorMinor,
       kernelMaxSupportedMajorMinor,
@@ -99,9 +101,12 @@ let
       inherit version;
 
       src = fetchFromGitHub {
-        owner = "openzfs";
-        repo = "zfs";
-        inherit rev hash;
+        inherit
+          repo
+          owner
+          rev
+          hash
+          ;
       };
 
       patches = extraPatches ++ optionals buildPyzfs [ ./pyzfs-dlopen-absolute-path.patch ];
